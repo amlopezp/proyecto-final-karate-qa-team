@@ -1,5 +1,3 @@
-
-@automation-api
 Feature: Registro de usuario
   Background:
     Given url urlBase
@@ -28,7 +26,6 @@ Scenario Outline: Crear usuario con csv
     And request    { "email": "#(email)",    "password": "#(password)",  "nombre": "#(nombre)"}
     When method post
     Then status 500
-    #And match response.email[0] contains 'The email has already been taken.'
     And match response.email contains 'The email has already been taken.'
     Examples:
       |read('classpath:resources/csv/auth/dataRegister.csv')

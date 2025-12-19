@@ -3,16 +3,10 @@ Feature: TC de login
     Given url urlBase
     And path "/api/login"
 
-  @automation-api @login-exitoso
-  Scenario: Caso 1 - login exitoso
-    Given request
-      """
-      {
-        "email": "carlosz@gmail.com",
-        "password": "12345678"
-      }
-      """
-        And header Accept = "application/json"
+ @automation-api @login-exitoso
+  Scenario Outline: Caso 1 - login exitoso
+    Given request { "email": "#(email)", "password": "#(password)" }
+    And header Accept = "application/json"
     And header Content-Type = "application/json"
     When method POST
     Then status 200
@@ -20,6 +14,10 @@ Feature: TC de login
     * match response.token_type == 'Bearer'
     * def authToken = response.access_token
     * print "Token: " + authToken
+
+    Examples:
+      | read('classpath:resources/csv/auth/dataLogin.csv')
+
 
   @automation-api
   Scenario: Caso 2 - Login fallido con credenciales inválidas

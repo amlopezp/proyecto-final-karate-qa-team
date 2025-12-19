@@ -13,7 +13,7 @@ Feature: TC de Producto - Listar producto por ID
     And header Accept = "application/json"
 
   @automation-api
-  Scenario: Caso 1 - Obtener producto por ID exitoso (Happy Path)
+  Scenario: Caso 1 - Obtener producto por ID exitoso
     And path validProductId
     When method GET
     Then status 200
@@ -29,4 +29,5 @@ Feature: TC de Producto - Listar producto por ID
     And path invalidProductId
     When method GET
     Then status 404
-    #* match response.message contains 'no encontrado'
+    * print 'Respuesta 404:', response
+    * match response.error != null
